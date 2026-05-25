@@ -10,7 +10,7 @@ terraform {
 provider "aws" {
   access_key = "test"
   secret_key = "test"
-  region     = "us-east-1"
+  region     = var.region
 
   s3_use_path_style = true
 
@@ -27,10 +27,10 @@ provider "aws" {
 module "network" {
   source      = "./modules/network"
   vpc_cidr    = "10.20.0.0/16"
-  project     = "NimbusKart"
-  environment = "staging"
-  owner       = "me"
-  ssh_cidr    = "0.0.0.0/0"
+  project     = var.project
+  environment = var.environment
+  owner       = var.owner
+  ssh_cidr    = var.ssh_cidr
 }
 
 resource "aws_instance" "web1" {
@@ -42,9 +42,9 @@ resource "aws_instance" "web1" {
 
   tags = {
     Name        = "web-1"
-    Project     = "NimbusKart"
-    Environment = "staging"
-    Owner       = "me"
+    Project     = var.project
+    Environment = var.environment
+    Owner       = var.owner
     ManagedBy   = "terraform"
     Tier        = "web"
   }
@@ -59,9 +59,9 @@ resource "aws_instance" "web2" {
 
   tags = {
     Name        = "web-2"
-    Project     = "NimbusKart"
-    Environment = "staging"
-    Owner       = "me"
+    Project     = var.project
+    Environment = var.environment
+    Owner       = var.owner
     ManagedBy   = "terraform"
     Tier        = "web"
   }
@@ -73,9 +73,9 @@ resource "aws_ebs_volume" "orphan_volume" {
 
   tags = {
     Name        = "orphan-ebs"
-    Project     = "NimbusKart"
-    Environment = "staging"
-    Owner       = "me"
+    Project     = var.project
+    Environment = var.environment
+    Owner       = var.owner
     ManagedBy   = "terraform"
   }
 }
@@ -84,9 +84,9 @@ resource "aws_s3_bucket" "app_logs" {
   bucket = "nimbuskart-app-logs"
 
   tags = {
-    Project     = "NimbusKart"
-    Environment = "staging"
-    Owner       = "me"
+    Project     = var.project
+    Environment = var.environment
+    Owner       = var.owner
     ManagedBy   = "terraform"
   }
 }
@@ -99,17 +99,21 @@ resource "aws_s3_bucket_versioning" "app_logs_versioning" {
   }
 }
 
-#resource "aws_s3_bucket_lifecycle_configuration" "app_logs_lifecycle" {
-# bucket = aws_s3_bucket.app_logs.id
+# LocalStack issue:
+# lifecycle configuration occasionally hangs, so kept disabled
+# and documented under Decisions & deviations
+
+# resource "aws_s3_bucket_lifecycle_configuration" "app_logs_lifecycle" {
+#   bucket = aws_s3_bucket.app_logs.id
 #
-# rule {
-#   id     = "expire-old-versions"
-#   status = "Enabled"
+#   rule {
+#     id     = "expire-old-versions"
+#     status = "Enabled"
 #
-#   filter {}
+#     filter {}
 #
-#   noncurrent_version_expiration {
-#    noncurrent_days = 30
+#     noncurrent_version_expiration {
+#       noncurrent_days = 30
+#     }
+#   }
 # }
-#}
-#}

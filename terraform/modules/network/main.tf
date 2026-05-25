@@ -2,6 +2,7 @@ resource "aws_vpc" "main" {
   cidr_block = var.vpc_cidr
 
   tags = {
+    Name        = "${var.project}-${var.environment}-vpc"
     Project     = var.project
     Environment = var.environment
     Owner       = var.owner

@@ -1,11 +1,25 @@
-variable "vpc_cidr" {}
+variable "vpc_cidr" {
+  description = "CIDR block for VPC"
+  type        = string
+}
 
-variable "project" {}
+variable "project" {
+  description = "Project name"
+  type        = string
+}
 
-variable "environment" {}
+variable "environment" {
+  description = "Environment"
+  type        = string
+}
 
-variable "owner" {}
+variable "owner" {
+  description = "Owner"
+  type        = string
+}
 
 variable "ssh_cidr" {
-  default = "0.0.0.0/0"
+  description = "Allowed SSH CIDR"
+  type        = string
+  default     = "0.0.0.0/0"
 }
