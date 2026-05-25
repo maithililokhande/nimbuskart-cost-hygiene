@@ -1,0 +1,27 @@
+{
+  "scan_timestamp": "2026-05-25T06:45:36.522277+00:00",
+  "account_id": "000000000000",
+  "region": "us-east-1",
+  "summary": {
+    "total_orphans": 1,
+    "estimated_monthly_waste_usd": 0.8
+  },
+  "findings": [
+    {
+      "resource_id": "vol-fbcba282",
+      "resource_type": "ebs_volume",
+      "reason": "unattached",
+      "age_days": 0,
+      "estimated_monthly_cost_usd": 0.8,
+      "tags": {
+        "Project": "NimbusKart",
+        "Name": "orphan-ebs",
+        "Environment": "staging",
+        "Owner": "me",
+        "ManagedBy": "terraform"
+      },
+      "suggested_action": "delete",
+      "safe_to_auto_delete": true
+    }
+  ]
+}
