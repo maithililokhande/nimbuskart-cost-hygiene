@@ -12,6 +12,8 @@ provider "aws" {
   secret_key = "test"
   region     = "us-east-1"
 
+  s3_use_path_style = true
+
   endpoints {
     s3  = "http://localhost:4566"
     ec2 = "http://localhost:4566"
@@ -97,17 +99,17 @@ resource "aws_s3_bucket_versioning" "app_logs_versioning" {
   }
 }
 
-resource "aws_s3_bucket_lifecycle_configuration" "app_logs_lifecycle" {
-  bucket = aws_s3_bucket.app_logs.id
-
-  rule {
-    id     = "expire-old-versions"
-    status = "Enabled"
-
-    filter {}
-
-    noncurrent_version_expiration {
-      noncurrent_days = 30
-    }
-  }
-}
+#resource "aws_s3_bucket_lifecycle_configuration" "app_logs_lifecycle" {
+# bucket = aws_s3_bucket.app_logs.id
+#
+# rule {
+#   id     = "expire-old-versions"
+#   status = "Enabled"
+#
+#   filter {}
+#
+#   noncurrent_version_expiration {
+#    noncurrent_days = 30
+# }
+#}
+#}
